@@ -177,4 +177,4 @@ Os totais batem com os defeitos injetados pelo gerador (ts_nulo 272 + ts_futuro 
 
 - O ambiente de execução foi simulado: as telas e os jobs rodaram no explorador local, com `moto` emulando o S3 no lugar do `floci` (não havia Docker). O código do pipeline usa só Spark e `s3a://`.
 - O modelo foi avaliado em um único corte treino/teste (97 compradoras no teste); o AUC tem margem de erro de alguns pontos percentuais.
-- Não houve teste do script de sequência `executar_tudo.py` de ponta a ponta; cada job foi executado separadamente pelo console.
+- O script de sequência `executar_tudo.py --recomecar` foi testado de ponta a ponta: apagou bronze, silver e gold e rodou os 8 jobs com sucesso em 689 s (Bronze 134 s, Silver 277 s, Golds 45–80 s, exportação 11 s). Os números ficaram idênticos aos desta análise (64.372 na Bronze, 61.813 válidos, 1.903 rejeitados, 8.793 sessões, receita bruta R$ 338.523,10, AUC 0,947).
